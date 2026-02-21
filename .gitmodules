@@ -1,0 +1,3 @@
+[submodule "legacy/pokered"]
+	path = legacy/pokered
+	url = https://github.com/pret/pokered.git

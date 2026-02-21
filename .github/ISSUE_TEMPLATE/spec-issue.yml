@@ -1,0 +1,45 @@
+name: "仕様書"
+description: "pokered から抽出した仕様書の起票"
+labels: ["spec"]
+body:
+  - type: input
+    id: spec-id
+    attributes:
+      label: "仕様ID"
+      placeholder: "SPEC-BATTLE-001"
+    validations:
+      required: true
+  - type: input
+    id: pokered-source
+    attributes:
+      label: "pokered 参照ファイル"
+      placeholder: "engine/battle/core.asm — CalculateDamage"
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "優先度"
+      options:
+        - "MUST（Phase 0 必須）"
+        - "SHOULD（Phase 0 推奨）"
+        - "COULD（Phase 2 以降）"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: "概要"
+      placeholder: "この仕様が何を定義するか1-3行で"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "受入基準（最低3つ）"
+      value: |
+        - [ ] AC-1: 
+        - [ ] AC-2: 
+        - [ ] AC-3: 
+    validations:
+      required: true

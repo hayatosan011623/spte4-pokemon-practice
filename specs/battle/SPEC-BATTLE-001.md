@@ -5,9 +5,9 @@
 | 項目 | 値 |
 |------|-----|
 | 仕様ID | SPEC-BATTLE-001 |
-| ステータス | DRAFT |
+| ステータス | APPROVED |
 | 作成日 | 2025-XX-XX |
-| 最終更新 | 2025-XX-XX |
+| 最終更新 | 2026-02-22 |
 | Phase | 0 |
 | 優先度 | MUST |
 | 関連仕様 | SPEC-BATTLE-002（タイプ相性）, SPEC-BATTLE-005（急所判定 / Phase 2） |
@@ -68,9 +68,12 @@ function calculateDamage(input: DamageInput): number {
   const effectiveLevel = isCritical ? level * 2 : level;
 
   // 基本ダメージ計算（全て整数演算、端数切捨て）
+  // pokered: CalculateDamage L4299, engine/battle/core.asm
   let damage = Math.floor((2 * effectiveLevel) / 5) + 2;
   damage = Math.floor(damage * power * attack / defense);
-  damage = Math.floor(damage / 50) + 2;
+  damage = Math.floor(damage / 50);
+  damage = Math.min(damage, 997);  // MAX_NEUTRAL_DAMAGE - MIN_NEUTRAL_DAMAGE = 997 でキャップ
+  damage = damage + 2;             // + MIN_NEUTRAL_DAMAGE (= 2)
 
   // STAB（タイプ一致ボーナス）: 1.5倍（端数切捨て）
   if (stab) {
@@ -80,9 +83,12 @@ function calculateDamage(input: DamageInput): number {
   // タイプ相性補正
   damage = Math.floor(damage * effectiveness);
 
-  // 乱数補正: 217〜255 の範囲で乗算し、255で割る
-  const rand = randomFactor ?? ((Math.floor(Math.random() * 39) + 217) / 255);
-  damage = Math.floor(damage * rand);
+  // 乱数補正: 217〜255 の範囲で乗算し、255で割る（damage ≤ 1 はスキップ）
+  // pokered: RandomizeDamage L5420
+  if (damage > 1) {
+    const rand = randomFactor ?? ((Math.floor(Math.random() * 39) + 217) / 255);
+    damage = Math.floor(damage * rand);
+  }
 
   // 最低ダメージ保証: 1以上（ただし効果がない場合を除く）
   if (damage === 0) damage = 1;
@@ -123,10 +129,11 @@ function calculateDamage(input: DamageInput): number {
 
 ## 4. 受入基準（Acceptance Criteria）
 
-- **AC-1**: Lv5, Power40, Atk52, Def35, STAB=false, Eff=1.0, Rand=1.0 → **damage = 11**
-  - 計算過程: floor(2*5/5)+2=4 → 4*40*52/35=237.7→237 → 237/50+2=6.74→6 → 6*1.0=6 ... [注: 実際のpokered実装に基づく端数処理を検証]
-- **AC-2**: AC-1と同条件で STAB=true → **damage = floor(11 * 3 / 2) = 16**
-- **AC-3**: AC-1と同条件で Eff=2.0（こうかばつぐん） → **damage = 22**
+- **AC-1**: Lv5, Power40, Atk52, Def35, STAB=false, Eff=1.0, Rand=1.0 → **damage = 6**
+  - 計算過程: floor(2*5/5)+2=4 → floor(4*40*52/35)=237 → floor(237/50)+2=6 → ×Eff1.0 → ×Rand1.0 → **6**
+  - ※ pokered アセンブリ再検証済み (2026-02-22, legacy/analysis/ANALYSIS-BATTLE-damage-calculation.md)
+- **AC-2**: AC-1と同条件で STAB=true → **damage = floor(6 * 3 / 2) = 9**
+- **AC-3**: AC-1と同条件で Eff=2.0（こうかばつぐん） → **damage = 12**
 - **AC-4**: AC-1と同条件で Eff=0.0（こうかがないようだ） → **damage = 0**
 - **AC-5**: Lv1, Power10, Atk5, Def200, STAB=false, Eff=0.5, Rand=0.85 → **damage = 1**（最低保証）
 - **AC-6**: Power=0（変化技） → **damage = 0**（最低保証は適用しない）
@@ -153,3 +160,4 @@ function calculateDamage(input: DamageInput): number {
 | 日付 | 変更内容 | 変更者 |
 |------|---------|--------|
 | 2025-XX-XX | 初版作成 | Claude Code |
+| 2026-02-22 | AC-1(11→6)/AC-2(16→9)/AC-3(22→12) を pokered 再検証で修正。計算式を Math.min+2 形式に更新。RandomizeDamage の damage≤1スキップを追記。ステータスを APPROVED に変更 | Claude Code |

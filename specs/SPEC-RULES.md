@@ -198,9 +198,10 @@ Phase 0 で作成すべき仕様書の一覧。このリストは Gate 0 のチ�
 | 7 | SPEC-DATA-001 | ポケモンデータスキーマ | data/pokemon/base_stats/ | MUST | DRAFT |
 | 8 | SPEC-DATA-002 | 技データスキーマ | data/moves/moves.asm | MUST | DRAFT |
 | 9 | SPEC-API-001 | バックエンドAPI・DBスキーマ | — (新規設計) | MUST | DRAFT |
-| 10 | SPEC-DATA-003 | トレーナーデータスキーマ | data/trainers/parties.asm | SHOULD | DRAFT |
-| 11 | SPEC-BATTLE-005 | 急所判定 | engine/battle/core.asm | Phase 2 | — |
-| 12 | SPEC-BATTLE-006 | 素早さ行動順 | engine/battle/core.asm | Phase 2 | — |
+| 10 | SPEC-UI-001 | UIレンダリング・アセット | — (新規設計) | MUST | DRAFT |
+| 11 | SPEC-DATA-003 | トレーナーデータスキーマ | data/trainers/parties.asm | SHOULD | DRAFT |
+| 12 | SPEC-BATTLE-005 | 急所判定 | engine/battle/core.asm | Phase 2 | — |
+| 13 | SPEC-BATTLE-006 | 素早さ行動順 | engine/battle/core.asm | Phase 2 | — |
 
 ---
 

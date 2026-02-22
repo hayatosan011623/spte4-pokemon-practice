@@ -1,0 +1,164 @@
+[
+  {
+    "id": 152,
+    "name": "Chikorita",
+    "nameJa": "チコリータ",
+    "types": ["grass"],
+    "baseStats": { "hp": 45, "attack": 49, "defense": 65, "speed": 45, "special": 49, "specialAttack": 49, "specialDefense": 65 },
+    "catchRate": 45,
+    "baseExp": 64
+  },
+  {
+    "id": 153,
+    "name": "Bayleef",
+    "nameJa": "ベイリーフ",
+    "types": ["grass"],
+    "baseStats": { "hp": 60, "attack": 62, "defense": 80, "speed": 60, "special": 63, "specialAttack": 63, "specialDefense": 80 },
+    "catchRate": 45,
+    "baseExp": 141
+  },
+  {
+    "id": 154,
+    "name": "Meganium",
+    "nameJa": "メガニウム",
+    "types": ["grass"],
+    "baseStats": { "hp": 80, "attack": 82, "defense": 100, "speed": 80, "special": 83, "specialAttack": 83, "specialDefense": 100 },
+    "catchRate": 45,
+    "baseExp": 208
+  },
+  {
+    "id": 155,
+    "name": "Cyndaquil",
+    "nameJa": "ヒノアラシ",
+    "types": ["fire"],
+    "baseStats": { "hp": 39, "attack": 52, "defense": 43, "speed": 65, "special": 60, "specialAttack": 60, "specialDefense": 50 },
+    "catchRate": 45,
+    "baseExp": 65
+  },
+  {
+    "id": 156,
+    "name": "Quilava",
+    "nameJa": "マグマラシ",
+    "types": ["fire"],
+    "baseStats": { "hp": 58, "attack": 64, "defense": 58, "speed": 80, "special": 80, "specialAttack": 80, "specialDefense": 65 },
+    "catchRate": 45,
+    "baseExp": 142
+  },
+  {
+    "id": 157,
+    "name": "Typhlosion",
+    "nameJa": "バクフーン",
+    "types": ["fire"],
+    "baseStats": { "hp": 78, "attack": 84, "defense": 78, "speed": 100, "special": 109, "specialAttack": 109, "specialDefense": 85 },
+    "catchRate": 45,
+    "baseExp": 209
+  },
+  {
+    "id": 158,
+    "name": "Totodile",
+    "nameJa": "ワニノコ",
+    "types": ["water"],
+    "baseStats": { "hp": 50, "attack": 65, "defense": 64, "speed": 43, "special": 44, "specialAttack": 44, "specialDefense": 48 },
+    "catchRate": 45,
+    "baseExp": 66
+  },
+  {
+    "id": 159,
+    "name": "Croconaw",
+    "nameJa": "アリゲイツ",
+    "types": ["water"],
+    "baseStats": { "hp": 65, "attack": 80, "defense": 80, "speed": 58, "special": 59, "specialAttack": 59, "specialDefense": 63 },
+    "catchRate": 45,
+    "baseExp": 143
+  },
+  {
+    "id": 160,
+    "name": "Feraligatr",
+    "nameJa": "オーダイル",
+    "types": ["water"],
+    "baseStats": { "hp": 85, "attack": 105, "defense": 100, "speed": 78, "special": 79, "specialAttack": 79, "specialDefense": 83 },
+    "catchRate": 45,
+    "baseExp": 210
+  },
+  {
+    "id": 175,
+    "name": "Togepi",
+    "nameJa": "トゲピー",
+    "types": ["normal"],
+    "baseStats": { "hp": 35, "attack": 20, "defense": 65, "speed": 20, "special": 40, "specialAttack": 40, "specialDefense": 65 },
+    "catchRate": 190,
+    "baseExp": 74
+  },
+  {
+    "id": 196,
+    "name": "Espeon",
+    "nameJa": "エーフィ",
+    "types": ["psychic"],
+    "baseStats": { "hp": 65, "attack": 65, "defense": 60, "speed": 110, "special": 130, "specialAttack": 130, "specialDefense": 95 },
+    "catchRate": 45,
+    "baseExp": 197
+  },
+  {
+    "id": 197,
+    "name": "Umbreon",
+    "nameJa": "ブラッキー",
+    "types": ["dark"],
+    "baseStats": { "hp": 95, "attack": 65, "defense": 110, "speed": 65, "special": 60, "specialAttack": 60, "specialDefense": 130 },
+    "catchRate": 45,
+    "baseExp": 197
+  },
+  {
+    "id": 208,
+    "name": "Steelix",
+    "nameJa": "ハガネール",
+    "types": ["steel", "ground"],
+    "baseStats": { "hp": 75, "attack": 85, "defense": 200, "speed": 30, "special": 55, "specialAttack": 55, "specialDefense": 65 },
+    "catchRate": 25,
+    "baseExp": 196
+  },
+  {
+    "id": 212,
+    "name": "Scizor",
+    "nameJa": "ハッサム",
+    "types": ["bug", "steel"],
+    "baseStats": { "hp": 70, "attack": 130, "defense": 100, "speed": 65, "special": 55, "specialAttack": 55, "specialDefense": 80 },
+    "catchRate": 25,
+    "baseExp": 200
+  },
+  {
+    "id": 248,
+    "name": "Tyranitar",
+    "nameJa": "バンギラス",
+    "types": ["rock", "dark"],
+    "baseStats": { "hp": 100, "attack": 134, "defense": 110, "speed": 61, "special": 95, "specialAttack": 95, "specialDefense": 100 },
+    "catchRate": 45,
+    "baseExp": 218
+  },
+  {
+    "id": 249,
+    "name": "Lugia",
+    "nameJa": "ルギア",
+    "types": ["psychic", "flying"],
+    "baseStats": { "hp": 106, "attack": 90, "defense": 130, "speed": 110, "special": 90, "specialAttack": 90, "specialDefense": 154 },
+    "catchRate": 3,
+    "baseExp": 220
+  },
+  {
+    "id": 250,
+    "name": "Ho-Oh",
+    "nameJa": "ホウオウ",
+    "types": ["fire", "flying"],
+    "baseStats": { "hp": 106, "attack": 130, "defense": 90, "speed": 90, "special": 110, "specialAttack": 110, "specialDefense": 154 },
+    "catchRate": 3,
+    "baseExp": 220
+  },
+  {
+    "id": 251,
+    "name": "Celebi",
+    "nameJa": "セレビィ",
+    "types": ["psychic", "grass"],
+    "baseStats": { "hp": 100, "attack": 100, "defense": 100, "speed": 100, "special": 100, "specialAttack": 100, "specialDefense": 100 },
+    "catchRate": 45,
+    "baseExp": 64
+  }
+]

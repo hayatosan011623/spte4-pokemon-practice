@@ -6,7 +6,9 @@ pret/pokered（ポケモン赤緑、1996年、Z80アセンブリ）を Next.js +
 
 ## アーキテクチャ
 
-- フロントエンド: Next.js 15 (App Router) + Phaser 3.80+ + TypeScript (strict)
+- フロントエンド: Next.js 15 (App Router) + Phaser 3.87+ + phaser3-rex-plugins + TypeScript (strict)
+- Phaser統合: phaserjs/template-nextjs ベース（PhaserGame.tsx + EventBus.ts）
+- アセット: pokered gfx/ から抽出（Phase 1: モノクロ4色 → Phase 3-4: 金銀カラー）
 - バックエンド: FastAPI 0.110+ + SQLAlchemy 2.0 + MySQL 8
 - テスト: Vitest (単体/現新/統計) + Playwright (E2E)
 - CI/CD: GitHub Actions

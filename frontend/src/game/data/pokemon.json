@@ -1,0 +1,2631 @@
+[
+  {
+    "id": 1,
+    "name": "bulbasaur",
+    "nameJa": "フシギダネ",
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 45,
+      "attack": 49,
+      "defense": 49,
+      "speed": 45,
+      "special": 65
+    },
+    "catchRate": 45,
+    "baseExp": 64
+  },
+  {
+    "id": 2,
+    "name": "ivysaur",
+    "nameJa": "フシギソウ",
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 62,
+      "defense": 63,
+      "speed": 60,
+      "special": 80
+    },
+    "catchRate": 45,
+    "baseExp": 141
+  },
+  {
+    "id": 3,
+    "name": "venusaur",
+    "nameJa": "フシギバナ",
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 82,
+      "defense": 83,
+      "speed": 80,
+      "special": 100
+    },
+    "catchRate": 45,
+    "baseExp": 208
+  },
+  {
+    "id": 4,
+    "name": "charmander",
+    "nameJa": "ヒトカゲ",
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 39,
+      "attack": 52,
+      "defense": 43,
+      "speed": 65,
+      "special": 50
+    },
+    "catchRate": 45,
+    "baseExp": 65
+  },
+  {
+    "id": 5,
+    "name": "charmeleon",
+    "nameJa": "リザード",
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 58,
+      "attack": 64,
+      "defense": 58,
+      "speed": 80,
+      "special": 65
+    },
+    "catchRate": 45,
+    "baseExp": 142
+  },
+  {
+    "id": 6,
+    "name": "charizard",
+    "nameJa": "リザードン",
+    "types": [
+      "fire",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 78,
+      "attack": 84,
+      "defense": 78,
+      "speed": 100,
+      "special": 85
+    },
+    "catchRate": 45,
+    "baseExp": 209
+  },
+  {
+    "id": 7,
+    "name": "squirtle",
+    "nameJa": "ゼニガメ",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 44,
+      "attack": 48,
+      "defense": 65,
+      "speed": 43,
+      "special": 50
+    },
+    "catchRate": 45,
+    "baseExp": 66
+  },
+  {
+    "id": 8,
+    "name": "wartortle",
+    "nameJa": "カメール",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 59,
+      "attack": 63,
+      "defense": 80,
+      "speed": 58,
+      "special": 65
+    },
+    "catchRate": 45,
+    "baseExp": 143
+  },
+  {
+    "id": 9,
+    "name": "blastoise",
+    "nameJa": "カメックス",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 79,
+      "attack": 83,
+      "defense": 100,
+      "speed": 78,
+      "special": 85
+    },
+    "catchRate": 45,
+    "baseExp": 210
+  },
+  {
+    "id": 10,
+    "name": "caterpie",
+    "nameJa": "キャタピー",
+    "types": [
+      "bug"
+    ],
+    "baseStats": {
+      "hp": 45,
+      "attack": 30,
+      "defense": 35,
+      "speed": 45,
+      "special": 20
+    },
+    "catchRate": 255,
+    "baseExp": 53
+  },
+  {
+    "id": 11,
+    "name": "metapod",
+    "nameJa": "トランセル",
+    "types": [
+      "bug"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 20,
+      "defense": 55,
+      "speed": 30,
+      "special": 25
+    },
+    "catchRate": 120,
+    "baseExp": 72
+  },
+  {
+    "id": 12,
+    "name": "butterfree",
+    "nameJa": "バタフリー",
+    "types": [
+      "bug",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 45,
+      "defense": 50,
+      "speed": 70,
+      "special": 80
+    },
+    "catchRate": 45,
+    "baseExp": 160
+  },
+  {
+    "id": 13,
+    "name": "weedle",
+    "nameJa": "ビードル",
+    "types": [
+      "bug",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 35,
+      "defense": 30,
+      "speed": 50,
+      "special": 20
+    },
+    "catchRate": 255,
+    "baseExp": 52
+  },
+  {
+    "id": 14,
+    "name": "kakuna",
+    "nameJa": "コクーン",
+    "types": [
+      "bug",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 45,
+      "attack": 25,
+      "defense": 50,
+      "speed": 35,
+      "special": 25
+    },
+    "catchRate": 120,
+    "baseExp": 71
+  },
+  {
+    "id": 15,
+    "name": "beedrill",
+    "nameJa": "スピアー",
+    "types": [
+      "bug",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 80,
+      "defense": 40,
+      "speed": 75,
+      "special": 45
+    },
+    "catchRate": 45,
+    "baseExp": 159
+  },
+  {
+    "id": 16,
+    "name": "pidgey",
+    "nameJa": "ポッポ",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 45,
+      "defense": 40,
+      "speed": 56,
+      "special": 35
+    },
+    "catchRate": 255,
+    "baseExp": 55
+  },
+  {
+    "id": 17,
+    "name": "pidgeotto",
+    "nameJa": "ピジョン",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 63,
+      "attack": 60,
+      "defense": 55,
+      "speed": 71,
+      "special": 50
+    },
+    "catchRate": 120,
+    "baseExp": 113
+  },
+  {
+    "id": 18,
+    "name": "pidgeot",
+    "nameJa": "ピジョット",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 83,
+      "attack": 80,
+      "defense": 75,
+      "speed": 91,
+      "special": 70
+    },
+    "catchRate": 45,
+    "baseExp": 172
+  },
+  {
+    "id": 19,
+    "name": "rattata",
+    "nameJa": "コラッタ",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 30,
+      "attack": 56,
+      "defense": 35,
+      "speed": 72,
+      "special": 25
+    },
+    "catchRate": 255,
+    "baseExp": 57
+  },
+  {
+    "id": 20,
+    "name": "raticate",
+    "nameJa": "ラッタ",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "attack": 81,
+      "defense": 60,
+      "speed": 97,
+      "special": 50
+    },
+    "catchRate": 90,
+    "baseExp": 116
+  },
+  {
+    "id": 21,
+    "name": "spearow",
+    "nameJa": "オニスズメ",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 60,
+      "defense": 30,
+      "speed": 70,
+      "special": 31
+    },
+    "catchRate": 255,
+    "baseExp": 58
+  },
+  {
+    "id": 22,
+    "name": "fearow",
+    "nameJa": "オニドリル",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 90,
+      "defense": 65,
+      "speed": 100,
+      "special": 61
+    },
+    "catchRate": 90,
+    "baseExp": 162
+  },
+  {
+    "id": 23,
+    "name": "ekans",
+    "nameJa": "アーボ",
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 35,
+      "attack": 60,
+      "defense": 44,
+      "speed": 55,
+      "special": 40
+    },
+    "catchRate": 255,
+    "baseExp": 62
+  },
+  {
+    "id": 24,
+    "name": "arbok",
+    "nameJa": "アーボック",
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 85,
+      "defense": 69,
+      "speed": 80,
+      "special": 65
+    },
+    "catchRate": 90,
+    "baseExp": 147
+  },
+  {
+    "id": 25,
+    "name": "pikachu",
+    "nameJa": "ピカチュウ",
+    "types": [
+      "electric"
+    ],
+    "baseStats": {
+      "hp": 35,
+      "attack": 55,
+      "defense": 30,
+      "speed": 90,
+      "special": 50
+    },
+    "catchRate": 190,
+    "baseExp": 82
+  },
+  {
+    "id": 26,
+    "name": "raichu",
+    "nameJa": "ライチュウ",
+    "types": [
+      "electric"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 90,
+      "defense": 55,
+      "speed": 100,
+      "special": 90
+    },
+    "catchRate": 75,
+    "baseExp": 122
+  },
+  {
+    "id": 27,
+    "name": "sandshrew",
+    "nameJa": "サンド",
+    "types": [
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 75,
+      "defense": 85,
+      "speed": 40,
+      "special": 30
+    },
+    "catchRate": 255,
+    "baseExp": 93
+  },
+  {
+    "id": 28,
+    "name": "sandslash",
+    "nameJa": "サンドパン",
+    "types": [
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 75,
+      "attack": 100,
+      "defense": 110,
+      "speed": 65,
+      "special": 55
+    },
+    "catchRate": 90,
+    "baseExp": 163
+  },
+  {
+    "id": 29,
+    "name": "nidoranf",
+    "nameJa": "ニドラン♀",
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "attack": 47,
+      "defense": 52,
+      "speed": 41,
+      "special": 40
+    },
+    "catchRate": 235,
+    "baseExp": 59
+  },
+  {
+    "id": 30,
+    "name": "nidorina",
+    "nameJa": "ニドリーナ",
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 70,
+      "attack": 62,
+      "defense": 67,
+      "speed": 56,
+      "special": 55
+    },
+    "catchRate": 120,
+    "baseExp": 117
+  },
+  {
+    "id": 31,
+    "name": "nidoqueen",
+    "nameJa": "ニドクイン",
+    "types": [
+      "poison",
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 82,
+      "defense": 87,
+      "speed": 76,
+      "special": 75
+    },
+    "catchRate": 45,
+    "baseExp": 194
+  },
+  {
+    "id": 32,
+    "name": "nidoranm",
+    "nameJa": "ニドラン♂",
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 46,
+      "attack": 57,
+      "defense": 40,
+      "speed": 50,
+      "special": 40
+    },
+    "catchRate": 235,
+    "baseExp": 60
+  },
+  {
+    "id": 33,
+    "name": "nidorino",
+    "nameJa": "ニドリーノ",
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 61,
+      "attack": 72,
+      "defense": 57,
+      "speed": 65,
+      "special": 55
+    },
+    "catchRate": 120,
+    "baseExp": 118
+  },
+  {
+    "id": 34,
+    "name": "nidoking",
+    "nameJa": "ニドキング",
+    "types": [
+      "poison",
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 81,
+      "attack": 92,
+      "defense": 77,
+      "speed": 85,
+      "special": 75
+    },
+    "catchRate": 45,
+    "baseExp": 195
+  },
+  {
+    "id": 35,
+    "name": "clefairy",
+    "nameJa": "ピッピ",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 70,
+      "attack": 45,
+      "defense": 48,
+      "speed": 35,
+      "special": 60
+    },
+    "catchRate": 150,
+    "baseExp": 68
+  },
+  {
+    "id": 36,
+    "name": "clefable",
+    "nameJa": "ピクシー",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 95,
+      "attack": 70,
+      "defense": 73,
+      "speed": 60,
+      "special": 85
+    },
+    "catchRate": 25,
+    "baseExp": 129
+  },
+  {
+    "id": 37,
+    "name": "vulpix",
+    "nameJa": "ロコン",
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 38,
+      "attack": 41,
+      "defense": 40,
+      "speed": 65,
+      "special": 65
+    },
+    "catchRate": 190,
+    "baseExp": 63
+  },
+  {
+    "id": 38,
+    "name": "ninetales",
+    "nameJa": "キュウコン",
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 73,
+      "attack": 76,
+      "defense": 75,
+      "speed": 100,
+      "special": 100
+    },
+    "catchRate": 75,
+    "baseExp": 178
+  },
+  {
+    "id": 39,
+    "name": "jigglypuff",
+    "nameJa": "プリン",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 115,
+      "attack": 45,
+      "defense": 20,
+      "speed": 20,
+      "special": 25
+    },
+    "catchRate": 170,
+    "baseExp": 76
+  },
+  {
+    "id": 40,
+    "name": "wigglytuff",
+    "nameJa": "プクリン",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 140,
+      "attack": 70,
+      "defense": 45,
+      "speed": 45,
+      "special": 50
+    },
+    "catchRate": 50,
+    "baseExp": 109
+  },
+  {
+    "id": 41,
+    "name": "zubat",
+    "nameJa": "ズバット",
+    "types": [
+      "poison",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 45,
+      "defense": 35,
+      "speed": 55,
+      "special": 40
+    },
+    "catchRate": 255,
+    "baseExp": 54
+  },
+  {
+    "id": 42,
+    "name": "golbat",
+    "nameJa": "ゴルバット",
+    "types": [
+      "poison",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 75,
+      "attack": 80,
+      "defense": 70,
+      "speed": 90,
+      "special": 75
+    },
+    "catchRate": 90,
+    "baseExp": 171
+  },
+  {
+    "id": 43,
+    "name": "oddish",
+    "nameJa": "ナゾノクサ",
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 45,
+      "attack": 50,
+      "defense": 55,
+      "speed": 30,
+      "special": 75
+    },
+    "catchRate": 255,
+    "baseExp": 78
+  },
+  {
+    "id": 44,
+    "name": "gloom",
+    "nameJa": "クサイハナ",
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 65,
+      "defense": 70,
+      "speed": 40,
+      "special": 85
+    },
+    "catchRate": 120,
+    "baseExp": 132
+  },
+  {
+    "id": 45,
+    "name": "vileplume",
+    "nameJa": "ラフレシア",
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 75,
+      "attack": 80,
+      "defense": 85,
+      "speed": 50,
+      "special": 100
+    },
+    "catchRate": 45,
+    "baseExp": 184
+  },
+  {
+    "id": 46,
+    "name": "paras",
+    "nameJa": "パラス",
+    "types": [
+      "bug",
+      "grass"
+    ],
+    "baseStats": {
+      "hp": 35,
+      "attack": 70,
+      "defense": 55,
+      "speed": 25,
+      "special": 55
+    },
+    "catchRate": 190,
+    "baseExp": 70
+  },
+  {
+    "id": 47,
+    "name": "parasect",
+    "nameJa": "パラセクト",
+    "types": [
+      "bug",
+      "grass"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 95,
+      "defense": 80,
+      "speed": 30,
+      "special": 80
+    },
+    "catchRate": 75,
+    "baseExp": 128
+  },
+  {
+    "id": 48,
+    "name": "venonat",
+    "nameJa": "コンパン",
+    "types": [
+      "bug",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 55,
+      "defense": 50,
+      "speed": 45,
+      "special": 40
+    },
+    "catchRate": 190,
+    "baseExp": 75
+  },
+  {
+    "id": 49,
+    "name": "venomoth",
+    "nameJa": "モルフォン",
+    "types": [
+      "bug",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 70,
+      "attack": 65,
+      "defense": 60,
+      "speed": 90,
+      "special": 90
+    },
+    "catchRate": 75,
+    "baseExp": 138
+  },
+  {
+    "id": 50,
+    "name": "diglett",
+    "nameJa": "ディグダ",
+    "types": [
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 10,
+      "attack": 55,
+      "defense": 25,
+      "speed": 95,
+      "special": 45
+    },
+    "catchRate": 255,
+    "baseExp": 81
+  },
+  {
+    "id": 51,
+    "name": "dugtrio",
+    "nameJa": "ダグトリオ",
+    "types": [
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 35,
+      "attack": 80,
+      "defense": 50,
+      "speed": 120,
+      "special": 70
+    },
+    "catchRate": 50,
+    "baseExp": 153
+  },
+  {
+    "id": 52,
+    "name": "meowth",
+    "nameJa": "ニャース",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 45,
+      "defense": 35,
+      "speed": 90,
+      "special": 40
+    },
+    "catchRate": 255,
+    "baseExp": 69
+  },
+  {
+    "id": 53,
+    "name": "persian",
+    "nameJa": "ペルシアン",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 70,
+      "defense": 60,
+      "speed": 115,
+      "special": 65
+    },
+    "catchRate": 90,
+    "baseExp": 148
+  },
+  {
+    "id": 54,
+    "name": "psyduck",
+    "nameJa": "コダック",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 52,
+      "defense": 48,
+      "speed": 55,
+      "special": 50
+    },
+    "catchRate": 190,
+    "baseExp": 80
+  },
+  {
+    "id": 55,
+    "name": "golduck",
+    "nameJa": "ゴルダック",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 82,
+      "defense": 78,
+      "speed": 85,
+      "special": 80
+    },
+    "catchRate": 75,
+    "baseExp": 174
+  },
+  {
+    "id": 56,
+    "name": "mankey",
+    "nameJa": "マンキー",
+    "types": [
+      "fighting"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 80,
+      "defense": 35,
+      "speed": 70,
+      "special": 35
+    },
+    "catchRate": 190,
+    "baseExp": 74
+  },
+  {
+    "id": 57,
+    "name": "primeape",
+    "nameJa": "オコリザル",
+    "types": [
+      "fighting"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 105,
+      "defense": 60,
+      "speed": 95,
+      "special": 60
+    },
+    "catchRate": 75,
+    "baseExp": 149
+  },
+  {
+    "id": 58,
+    "name": "growlithe",
+    "nameJa": "ガーディ",
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "attack": 70,
+      "defense": 45,
+      "speed": 60,
+      "special": 50
+    },
+    "catchRate": 190,
+    "baseExp": 91
+  },
+  {
+    "id": 59,
+    "name": "arcanine",
+    "nameJa": "ウインディ",
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 110,
+      "defense": 80,
+      "speed": 95,
+      "special": 80
+    },
+    "catchRate": 75,
+    "baseExp": 213
+  },
+  {
+    "id": 60,
+    "name": "poliwag",
+    "nameJa": "ニョロモ",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 50,
+      "defense": 40,
+      "speed": 90,
+      "special": 40
+    },
+    "catchRate": 255,
+    "baseExp": 77
+  },
+  {
+    "id": 61,
+    "name": "poliwhirl",
+    "nameJa": "ニョロゾ",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 65,
+      "defense": 65,
+      "speed": 90,
+      "special": 50
+    },
+    "catchRate": 120,
+    "baseExp": 131
+  },
+  {
+    "id": 62,
+    "name": "poliwrath",
+    "nameJa": "ニョロボン",
+    "types": [
+      "water",
+      "fighting"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 85,
+      "defense": 95,
+      "speed": 70,
+      "special": 70
+    },
+    "catchRate": 45,
+    "baseExp": 185
+  },
+  {
+    "id": 63,
+    "name": "abra",
+    "nameJa": "ケーシィ",
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 25,
+      "attack": 20,
+      "defense": 15,
+      "speed": 90,
+      "special": 105
+    },
+    "catchRate": 200,
+    "baseExp": 73
+  },
+  {
+    "id": 64,
+    "name": "kadabra",
+    "nameJa": "ユンゲラー",
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 35,
+      "defense": 30,
+      "speed": 105,
+      "special": 120
+    },
+    "catchRate": 100,
+    "baseExp": 145
+  },
+  {
+    "id": 65,
+    "name": "alakazam",
+    "nameJa": "フーディン",
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "attack": 50,
+      "defense": 45,
+      "speed": 120,
+      "special": 135
+    },
+    "catchRate": 50,
+    "baseExp": 186
+  },
+  {
+    "id": 66,
+    "name": "machop",
+    "nameJa": "ワンリキー",
+    "types": [
+      "fighting"
+    ],
+    "baseStats": {
+      "hp": 70,
+      "attack": 80,
+      "defense": 50,
+      "speed": 35,
+      "special": 35
+    },
+    "catchRate": 180,
+    "baseExp": 88
+  },
+  {
+    "id": 67,
+    "name": "machoke",
+    "nameJa": "ゴーリキー",
+    "types": [
+      "fighting"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 100,
+      "defense": 70,
+      "speed": 45,
+      "special": 50
+    },
+    "catchRate": 90,
+    "baseExp": 146
+  },
+  {
+    "id": 68,
+    "name": "machamp",
+    "nameJa": "カイリキー",
+    "types": [
+      "fighting"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 130,
+      "defense": 80,
+      "speed": 55,
+      "special": 65
+    },
+    "catchRate": 45,
+    "baseExp": 193
+  },
+  {
+    "id": 69,
+    "name": "bellsprout",
+    "nameJa": "マダツボミ",
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 75,
+      "defense": 35,
+      "speed": 40,
+      "special": 70
+    },
+    "catchRate": 255,
+    "baseExp": 84
+  },
+  {
+    "id": 70,
+    "name": "weepinbell",
+    "nameJa": "ウツドン",
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 90,
+      "defense": 50,
+      "speed": 55,
+      "special": 85
+    },
+    "catchRate": 120,
+    "baseExp": 151
+  },
+  {
+    "id": 71,
+    "name": "victreebel",
+    "nameJa": "ウツボット",
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 105,
+      "defense": 65,
+      "speed": 70,
+      "special": 100
+    },
+    "catchRate": 45,
+    "baseExp": 191
+  },
+  {
+    "id": 72,
+    "name": "tentacool",
+    "nameJa": "メノクラゲ",
+    "types": [
+      "water",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 40,
+      "defense": 35,
+      "speed": 70,
+      "special": 100
+    },
+    "catchRate": 190,
+    "baseExp": 105
+  },
+  {
+    "id": 73,
+    "name": "tentacruel",
+    "nameJa": "ドククラゲ",
+    "types": [
+      "water",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 70,
+      "defense": 65,
+      "speed": 100,
+      "special": 120
+    },
+    "catchRate": 60,
+    "baseExp": 205
+  },
+  {
+    "id": 74,
+    "name": "geodude",
+    "nameJa": "イシツブテ",
+    "types": [
+      "rock",
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 80,
+      "defense": 100,
+      "speed": 20,
+      "special": 30
+    },
+    "catchRate": 255,
+    "baseExp": 86
+  },
+  {
+    "id": 75,
+    "name": "graveler",
+    "nameJa": "ゴローン",
+    "types": [
+      "rock",
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "attack": 95,
+      "defense": 115,
+      "speed": 35,
+      "special": 45
+    },
+    "catchRate": 120,
+    "baseExp": 134
+  },
+  {
+    "id": 76,
+    "name": "golem",
+    "nameJa": "ゴローニャ",
+    "types": [
+      "rock",
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 110,
+      "defense": 130,
+      "speed": 45,
+      "special": 55
+    },
+    "catchRate": 45,
+    "baseExp": 177
+  },
+  {
+    "id": 77,
+    "name": "ponyta",
+    "nameJa": "ポニータ",
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 85,
+      "defense": 55,
+      "speed": 90,
+      "special": 65
+    },
+    "catchRate": 190,
+    "baseExp": 152
+  },
+  {
+    "id": 78,
+    "name": "rapidash",
+    "nameJa": "ギャロップ",
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 100,
+      "defense": 70,
+      "speed": 105,
+      "special": 80
+    },
+    "catchRate": 60,
+    "baseExp": 192
+  },
+  {
+    "id": 79,
+    "name": "slowpoke",
+    "nameJa": "ヤドン",
+    "types": [
+      "water",
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 65,
+      "defense": 65,
+      "speed": 15,
+      "special": 40
+    },
+    "catchRate": 190,
+    "baseExp": 99
+  },
+  {
+    "id": 80,
+    "name": "slowbro",
+    "nameJa": "ヤドラン",
+    "types": [
+      "water",
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 95,
+      "attack": 75,
+      "defense": 110,
+      "speed": 30,
+      "special": 80
+    },
+    "catchRate": 75,
+    "baseExp": 164
+  },
+  {
+    "id": 81,
+    "name": "magnemite",
+    "nameJa": "コイル",
+    "types": [
+      "electric"
+    ],
+    "baseStats": {
+      "hp": 25,
+      "attack": 35,
+      "defense": 70,
+      "speed": 45,
+      "special": 95
+    },
+    "catchRate": 190,
+    "baseExp": 89
+  },
+  {
+    "id": 82,
+    "name": "magneton",
+    "nameJa": "レアコイル",
+    "types": [
+      "electric"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 60,
+      "defense": 95,
+      "speed": 70,
+      "special": 120
+    },
+    "catchRate": 60,
+    "baseExp": 161
+  },
+  {
+    "id": 83,
+    "name": "farfetchd",
+    "nameJa": "カモネギ",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 52,
+      "attack": 65,
+      "defense": 55,
+      "speed": 60,
+      "special": 58
+    },
+    "catchRate": 45,
+    "baseExp": 94
+  },
+  {
+    "id": 84,
+    "name": "doduo",
+    "nameJa": "ドードー",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 35,
+      "attack": 85,
+      "defense": 45,
+      "speed": 75,
+      "special": 35
+    },
+    "catchRate": 190,
+    "baseExp": 96
+  },
+  {
+    "id": 85,
+    "name": "dodrio",
+    "nameJa": "ドードリオ",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 110,
+      "defense": 70,
+      "speed": 100,
+      "special": 60
+    },
+    "catchRate": 45,
+    "baseExp": 158
+  },
+  {
+    "id": 86,
+    "name": "seel",
+    "nameJa": "パウワウ",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 45,
+      "defense": 55,
+      "speed": 45,
+      "special": 70
+    },
+    "catchRate": 190,
+    "baseExp": 100
+  },
+  {
+    "id": 87,
+    "name": "dewgong",
+    "nameJa": "ジュゴン",
+    "types": [
+      "water",
+      "ice"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 70,
+      "defense": 80,
+      "speed": 70,
+      "special": 95
+    },
+    "catchRate": 75,
+    "baseExp": 176
+  },
+  {
+    "id": 88,
+    "name": "grimer",
+    "nameJa": "ベトベター",
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 80,
+      "defense": 50,
+      "speed": 25,
+      "special": 40
+    },
+    "catchRate": 190,
+    "baseExp": 90
+  },
+  {
+    "id": 89,
+    "name": "muk",
+    "nameJa": "ベトベトン",
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 105,
+      "attack": 105,
+      "defense": 75,
+      "speed": 50,
+      "special": 65
+    },
+    "catchRate": 75,
+    "baseExp": 157
+  },
+  {
+    "id": 90,
+    "name": "shellder",
+    "nameJa": "シェルダー",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 30,
+      "attack": 65,
+      "defense": 100,
+      "speed": 40,
+      "special": 45
+    },
+    "catchRate": 190,
+    "baseExp": 97
+  },
+  {
+    "id": 91,
+    "name": "cloyster",
+    "nameJa": "パルシェン",
+    "types": [
+      "water",
+      "ice"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 95,
+      "defense": 180,
+      "speed": 70,
+      "special": 85
+    },
+    "catchRate": 60,
+    "baseExp": 203
+  },
+  {
+    "id": 92,
+    "name": "gastly",
+    "nameJa": "ゴース",
+    "types": [
+      "ghost",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 30,
+      "attack": 35,
+      "defense": 30,
+      "speed": 80,
+      "special": 100
+    },
+    "catchRate": 190,
+    "baseExp": 95
+  },
+  {
+    "id": 93,
+    "name": "haunter",
+    "nameJa": "ゴースト",
+    "types": [
+      "ghost",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 45,
+      "attack": 50,
+      "defense": 45,
+      "speed": 95,
+      "special": 115
+    },
+    "catchRate": 90,
+    "baseExp": 126
+  },
+  {
+    "id": 94,
+    "name": "gengar",
+    "nameJa": "ゲンガー",
+    "types": [
+      "ghost",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 65,
+      "defense": 60,
+      "speed": 110,
+      "special": 130
+    },
+    "catchRate": 45,
+    "baseExp": 190
+  },
+  {
+    "id": 95,
+    "name": "onix",
+    "nameJa": "イワーク",
+    "types": [
+      "rock",
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 35,
+      "attack": 45,
+      "defense": 160,
+      "speed": 70,
+      "special": 30
+    },
+    "catchRate": 45,
+    "baseExp": 108
+  },
+  {
+    "id": 96,
+    "name": "drowzee",
+    "nameJa": "スリープ",
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 48,
+      "defense": 45,
+      "speed": 42,
+      "special": 90
+    },
+    "catchRate": 190,
+    "baseExp": 102
+  },
+  {
+    "id": 97,
+    "name": "hypno",
+    "nameJa": "スリーパー",
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 85,
+      "attack": 73,
+      "defense": 70,
+      "speed": 67,
+      "special": 115
+    },
+    "catchRate": 75,
+    "baseExp": 165
+  },
+  {
+    "id": 98,
+    "name": "krabby",
+    "nameJa": "クラブ",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 30,
+      "attack": 105,
+      "defense": 90,
+      "speed": 50,
+      "special": 25
+    },
+    "catchRate": 225,
+    "baseExp": 115
+  },
+  {
+    "id": 99,
+    "name": "kingler",
+    "nameJa": "キングラー",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "attack": 130,
+      "defense": 115,
+      "speed": 75,
+      "special": 50
+    },
+    "catchRate": 60,
+    "baseExp": 206
+  },
+  {
+    "id": 100,
+    "name": "voltorb",
+    "nameJa": "ビリリダマ",
+    "types": [
+      "electric"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 30,
+      "defense": 50,
+      "speed": 100,
+      "special": 55
+    },
+    "catchRate": 190,
+    "baseExp": 103
+  },
+  {
+    "id": 101,
+    "name": "electrode",
+    "nameJa": "マルマイン",
+    "types": [
+      "electric"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 50,
+      "defense": 70,
+      "speed": 140,
+      "special": 80
+    },
+    "catchRate": 60,
+    "baseExp": 150
+  },
+  {
+    "id": 102,
+    "name": "exeggcute",
+    "nameJa": "タマタマ",
+    "types": [
+      "grass",
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 40,
+      "defense": 80,
+      "speed": 40,
+      "special": 60
+    },
+    "catchRate": 90,
+    "baseExp": 98
+  },
+  {
+    "id": 103,
+    "name": "exeggutor",
+    "nameJa": "ナッシー",
+    "types": [
+      "grass",
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 95,
+      "attack": 95,
+      "defense": 85,
+      "speed": 55,
+      "special": 125
+    },
+    "catchRate": 45,
+    "baseExp": 212
+  },
+  {
+    "id": 104,
+    "name": "cubone",
+    "nameJa": "カラカラ",
+    "types": [
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 50,
+      "defense": 95,
+      "speed": 35,
+      "special": 40
+    },
+    "catchRate": 190,
+    "baseExp": 87
+  },
+  {
+    "id": 105,
+    "name": "marowak",
+    "nameJa": "ガラガラ",
+    "types": [
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 80,
+      "defense": 110,
+      "speed": 45,
+      "special": 50
+    },
+    "catchRate": 75,
+    "baseExp": 124
+  },
+  {
+    "id": 106,
+    "name": "hitmonlee",
+    "nameJa": "サワムラー",
+    "types": [
+      "fighting"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 120,
+      "defense": 53,
+      "speed": 87,
+      "special": 35
+    },
+    "catchRate": 45,
+    "baseExp": 139
+  },
+  {
+    "id": 107,
+    "name": "hitmonchan",
+    "nameJa": "エビワラー",
+    "types": [
+      "fighting"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 105,
+      "defense": 79,
+      "speed": 76,
+      "special": 35
+    },
+    "catchRate": 45,
+    "baseExp": 140
+  },
+  {
+    "id": 108,
+    "name": "lickitung",
+    "nameJa": "ベロリンガ",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 55,
+      "defense": 75,
+      "speed": 30,
+      "special": 60
+    },
+    "catchRate": 45,
+    "baseExp": 127
+  },
+  {
+    "id": 109,
+    "name": "koffing",
+    "nameJa": "ドガース",
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 65,
+      "defense": 95,
+      "speed": 35,
+      "special": 60
+    },
+    "catchRate": 190,
+    "baseExp": 114
+  },
+  {
+    "id": 110,
+    "name": "weezing",
+    "nameJa": "マタドガス",
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 90,
+      "defense": 120,
+      "speed": 60,
+      "special": 85
+    },
+    "catchRate": 60,
+    "baseExp": 173
+  },
+  {
+    "id": 111,
+    "name": "rhyhorn",
+    "nameJa": "サイホーン",
+    "types": [
+      "ground",
+      "rock"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 85,
+      "defense": 95,
+      "speed": 25,
+      "special": 30
+    },
+    "catchRate": 120,
+    "baseExp": 135
+  },
+  {
+    "id": 112,
+    "name": "rhydon",
+    "nameJa": "サイドン",
+    "types": [
+      "ground",
+      "rock"
+    ],
+    "baseStats": {
+      "hp": 105,
+      "attack": 130,
+      "defense": 120,
+      "speed": 40,
+      "special": 45
+    },
+    "catchRate": 60,
+    "baseExp": 204
+  },
+  {
+    "id": 113,
+    "name": "chansey",
+    "nameJa": "ラッキー",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 250,
+      "attack": 5,
+      "defense": 5,
+      "speed": 50,
+      "special": 105
+    },
+    "catchRate": 30,
+    "baseExp": 255
+  },
+  {
+    "id": 114,
+    "name": "tangela",
+    "nameJa": "モンジャラ",
+    "types": [
+      "grass"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 55,
+      "defense": 115,
+      "speed": 60,
+      "special": 100
+    },
+    "catchRate": 45,
+    "baseExp": 166
+  },
+  {
+    "id": 115,
+    "name": "kangaskhan",
+    "nameJa": "ガルーラ",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 105,
+      "attack": 95,
+      "defense": 80,
+      "speed": 90,
+      "special": 40
+    },
+    "catchRate": 45,
+    "baseExp": 175
+  },
+  {
+    "id": 116,
+    "name": "horsea",
+    "nameJa": "タッツー",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 30,
+      "attack": 40,
+      "defense": 70,
+      "speed": 60,
+      "special": 70
+    },
+    "catchRate": 225,
+    "baseExp": 83
+  },
+  {
+    "id": 117,
+    "name": "seadra",
+    "nameJa": "シードラ",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "attack": 65,
+      "defense": 95,
+      "speed": 85,
+      "special": 95
+    },
+    "catchRate": 75,
+    "baseExp": 155
+  },
+  {
+    "id": 118,
+    "name": "goldeen",
+    "nameJa": "トサキント",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 45,
+      "attack": 67,
+      "defense": 60,
+      "speed": 63,
+      "special": 50
+    },
+    "catchRate": 225,
+    "baseExp": 111
+  },
+  {
+    "id": 119,
+    "name": "seaking",
+    "nameJa": "アズマオウ",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 92,
+      "defense": 65,
+      "speed": 68,
+      "special": 80
+    },
+    "catchRate": 60,
+    "baseExp": 170
+  },
+  {
+    "id": 120,
+    "name": "staryu",
+    "nameJa": "ヒトデマン",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 30,
+      "attack": 45,
+      "defense": 55,
+      "speed": 85,
+      "special": 70
+    },
+    "catchRate": 225,
+    "baseExp": 106
+  },
+  {
+    "id": 121,
+    "name": "starmie",
+    "nameJa": "スターミー",
+    "types": [
+      "water",
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 75,
+      "defense": 85,
+      "speed": 115,
+      "special": 100
+    },
+    "catchRate": 60,
+    "baseExp": 207
+  },
+  {
+    "id": 122,
+    "name": "mrmime",
+    "nameJa": "バリヤード",
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 45,
+      "defense": 65,
+      "speed": 90,
+      "special": 100
+    },
+    "catchRate": 45,
+    "baseExp": 136
+  },
+  {
+    "id": 123,
+    "name": "scyther",
+    "nameJa": "ストライク",
+    "types": [
+      "bug",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 70,
+      "attack": 110,
+      "defense": 80,
+      "speed": 105,
+      "special": 55
+    },
+    "catchRate": 45,
+    "baseExp": 187
+  },
+  {
+    "id": 124,
+    "name": "jynx",
+    "nameJa": "ルージュラ",
+    "types": [
+      "ice",
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 50,
+      "defense": 35,
+      "speed": 95,
+      "special": 95
+    },
+    "catchRate": 45,
+    "baseExp": 137
+  },
+  {
+    "id": 125,
+    "name": "electabuzz",
+    "nameJa": "エレブー",
+    "types": [
+      "electric"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 83,
+      "defense": 57,
+      "speed": 105,
+      "special": 85
+    },
+    "catchRate": 45,
+    "baseExp": 156
+  },
+  {
+    "id": 126,
+    "name": "magmar",
+    "nameJa": "ブーバー",
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 95,
+      "defense": 57,
+      "speed": 93,
+      "special": 85
+    },
+    "catchRate": 45,
+    "baseExp": 167
+  },
+  {
+    "id": 127,
+    "name": "pinsir",
+    "nameJa": "カイロス",
+    "types": [
+      "bug"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 125,
+      "defense": 100,
+      "speed": 85,
+      "special": 55
+    },
+    "catchRate": 45,
+    "baseExp": 200
+  },
+  {
+    "id": 128,
+    "name": "tauros",
+    "nameJa": "ケンタロス",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 75,
+      "attack": 100,
+      "defense": 95,
+      "speed": 110,
+      "special": 70
+    },
+    "catchRate": 45,
+    "baseExp": 211
+  },
+  {
+    "id": 129,
+    "name": "magikarp",
+    "nameJa": "コイキング",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 20,
+      "attack": 10,
+      "defense": 55,
+      "speed": 80,
+      "special": 20
+    },
+    "catchRate": 255,
+    "baseExp": 20
+  },
+  {
+    "id": 130,
+    "name": "gyarados",
+    "nameJa": "ギャラドス",
+    "types": [
+      "water",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 95,
+      "attack": 125,
+      "defense": 79,
+      "speed": 81,
+      "special": 100
+    },
+    "catchRate": 45,
+    "baseExp": 214
+  },
+  {
+    "id": 131,
+    "name": "lapras",
+    "nameJa": "ラプラス",
+    "types": [
+      "water",
+      "ice"
+    ],
+    "baseStats": {
+      "hp": 130,
+      "attack": 85,
+      "defense": 80,
+      "speed": 60,
+      "special": 95
+    },
+    "catchRate": 45,
+    "baseExp": 219
+  },
+  {
+    "id": 132,
+    "name": "ditto",
+    "nameJa": "メタモン",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 48,
+      "attack": 48,
+      "defense": 48,
+      "speed": 48,
+      "special": 48
+    },
+    "catchRate": 35,
+    "baseExp": 61
+  },
+  {
+    "id": 133,
+    "name": "eevee",
+    "nameJa": "イーブイ",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "attack": 55,
+      "defense": 50,
+      "speed": 55,
+      "special": 65
+    },
+    "catchRate": 45,
+    "baseExp": 92
+  },
+  {
+    "id": 134,
+    "name": "vaporeon",
+    "nameJa": "シャワーズ",
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 130,
+      "attack": 65,
+      "defense": 60,
+      "speed": 65,
+      "special": 110
+    },
+    "catchRate": 45,
+    "baseExp": 196
+  },
+  {
+    "id": 135,
+    "name": "jolteon",
+    "nameJa": "サンダース",
+    "types": [
+      "electric"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 65,
+      "defense": 60,
+      "speed": 130,
+      "special": 110
+    },
+    "catchRate": 45,
+    "baseExp": 197
+  },
+  {
+    "id": 136,
+    "name": "flareon",
+    "nameJa": "ブースター",
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 130,
+      "defense": 60,
+      "speed": 65,
+      "special": 110
+    },
+    "catchRate": 45,
+    "baseExp": 198
+  },
+  {
+    "id": 137,
+    "name": "porygon",
+    "nameJa": "ポリゴン",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 60,
+      "defense": 70,
+      "speed": 40,
+      "special": 75
+    },
+    "catchRate": 45,
+    "baseExp": 130
+  },
+  {
+    "id": 138,
+    "name": "omanyte",
+    "nameJa": "オムナイト",
+    "types": [
+      "rock",
+      "water"
+    ],
+    "baseStats": {
+      "hp": 35,
+      "attack": 40,
+      "defense": 100,
+      "speed": 35,
+      "special": 90
+    },
+    "catchRate": 45,
+    "baseExp": 120
+  },
+  {
+    "id": 139,
+    "name": "omastar",
+    "nameJa": "オムスター",
+    "types": [
+      "rock",
+      "water"
+    ],
+    "baseStats": {
+      "hp": 70,
+      "attack": 60,
+      "defense": 125,
+      "speed": 55,
+      "special": 115
+    },
+    "catchRate": 45,
+    "baseExp": 199
+  },
+  {
+    "id": 140,
+    "name": "kabuto",
+    "nameJa": "カブト",
+    "types": [
+      "rock",
+      "water"
+    ],
+    "baseStats": {
+      "hp": 30,
+      "attack": 80,
+      "defense": 90,
+      "speed": 55,
+      "special": 45
+    },
+    "catchRate": 45,
+    "baseExp": 119
+  },
+  {
+    "id": 141,
+    "name": "kabutops",
+    "nameJa": "カブトプス",
+    "types": [
+      "rock",
+      "water"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 115,
+      "defense": 105,
+      "speed": 80,
+      "special": 70
+    },
+    "catchRate": 45,
+    "baseExp": 201
+  },
+  {
+    "id": 142,
+    "name": "aerodactyl",
+    "nameJa": "プテラ",
+    "types": [
+      "rock",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 105,
+      "defense": 65,
+      "speed": 130,
+      "special": 60
+    },
+    "catchRate": 45,
+    "baseExp": 202
+  },
+  {
+    "id": 143,
+    "name": "snorlax",
+    "nameJa": "カビゴン",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 160,
+      "attack": 110,
+      "defense": 65,
+      "speed": 30,
+      "special": 65
+    },
+    "catchRate": 25,
+    "baseExp": 154
+  },
+  {
+    "id": 144,
+    "name": "articuno",
+    "nameJa": "フリーザー",
+    "types": [
+      "ice",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 85,
+      "defense": 100,
+      "speed": 85,
+      "special": 125
+    },
+    "catchRate": 3,
+    "baseExp": 215
+  },
+  {
+    "id": 145,
+    "name": "zapdos",
+    "nameJa": "サンダー",
+    "types": [
+      "electric",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 90,
+      "defense": 85,
+      "speed": 100,
+      "special": 125
+    },
+    "catchRate": 3,
+    "baseExp": 216
+  },
+  {
+    "id": 146,
+    "name": "moltres",
+    "nameJa": "ファイヤー",
+    "types": [
+      "fire",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 100,
+      "defense": 90,
+      "speed": 90,
+      "special": 125
+    },
+    "catchRate": 3,
+    "baseExp": 217
+  },
+  {
+    "id": 147,
+    "name": "dratini",
+    "nameJa": "ミニリュウ",
+    "types": [
+      "dragon"
+    ],
+    "baseStats": {
+      "hp": 41,
+      "attack": 64,
+      "defense": 45,
+      "speed": 50,
+      "special": 50
+    },
+    "catchRate": 45,
+    "baseExp": 67
+  },
+  {
+    "id": 148,
+    "name": "dragonair",
+    "nameJa": "ハクリュー",
+    "types": [
+      "dragon"
+    ],
+    "baseStats": {
+      "hp": 61,
+      "attack": 84,
+      "defense": 65,
+      "speed": 70,
+      "special": 70
+    },
+    "catchRate": 45,
+    "baseExp": 144
+  },
+  {
+    "id": 149,
+    "name": "dragonite",
+    "nameJa": "カイリュー",
+    "types": [
+      "dragon",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 91,
+      "attack": 134,
+      "defense": 95,
+      "speed": 80,
+      "special": 100
+    },
+    "catchRate": 45,
+    "baseExp": 218
+  },
+  {
+    "id": 150,
+    "name": "mewtwo",
+    "nameJa": "ミュウツー",
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 106,
+      "attack": 110,
+      "defense": 90,
+      "speed": 130,
+      "special": 154
+    },
+    "catchRate": 3,
+    "baseExp": 220
+  },
+  {
+    "id": 151,
+    "name": "mew",
+    "nameJa": "ミュウ",
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 100,
+      "attack": 100,
+      "defense": 100,
+      "speed": 100,
+      "special": 100
+    },
+    "catchRate": 45,
+    "baseExp": 64
+  }
+]

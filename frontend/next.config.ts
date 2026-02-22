@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Phaser はブラウザ専用モジュールなので SSR バンドルから除外
+  serverExternalPackages: ['phaser'],
 };
 
 export default nextConfig;

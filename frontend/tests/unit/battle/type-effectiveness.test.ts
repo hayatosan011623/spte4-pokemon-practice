@@ -10,11 +10,14 @@
  * 解析結果: legacy/analysis/ANALYSIS-TYPE-effectiveness.md
  */
 
-import { describe, test, expect } from 'vitest';
-import { getEffectiveness } from '@/game/systems/TypeChart';
+import { describe, test, expect, beforeAll } from 'vitest';
+import { getEffectiveness, setGeneration } from '@/game/systems/TypeChart';
 import type { PokemonType } from '@/game/types/Pokemon';
 
-describe('SPEC-BATTLE-002: タイプ相性', () => {
+describe('SPEC-BATTLE-002: タイプ相性（Gen1モード）', () => {
+  beforeAll(() => {
+    setGeneration(1);
+  });
   // AC-1: 水→炎 = 2.0（こうかばつぐん）
   test('AC-1: 水→炎 = 2.0', () => {
     expect(getEffectiveness('water', ['fire'])).toBe(2.0);

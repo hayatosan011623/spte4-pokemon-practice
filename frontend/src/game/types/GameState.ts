@@ -29,6 +29,8 @@ export interface BattleMon {
   defense: number;
   speed: number;
   special: number;
+  specialAttack: number;
+  specialDefense: number;
   moves: BattleMove[];
   growthRate: GrowthRate;
   currentExp: number;

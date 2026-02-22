@@ -9,6 +9,8 @@ import type { BattleMon, BattleMove } from '@/game/types/GameState';
 import type { PokemonType } from '@/game/types/Pokemon';
 import type { GrowthRate } from '@/game/systems/ExperienceSystem';
 
+import pokemonGen2Json from '@/game/data/pokemon-gen2.json';
+
 type PokemonJson = {
   id: number;
   name: string;
@@ -20,15 +22,19 @@ type PokemonJson = {
     defense: number;
     speed: number;
     special: number;
+    specialAttack?: number;
+    specialDefense?: number;
   };
   catchRate: number;
   baseExp: number;
 };
 
 const pokemonList = pokemonDataJson as PokemonJson[];
+const pokemonGen2List = pokemonGen2Json as PokemonJson[];
+const allPokemon = [...pokemonList, ...pokemonGen2List];
 
 export function getSpecies(speciesId: number): PokemonJson {
-  const s = pokemonList.find(p => p.id === speciesId);
+  const s = allPokemon.find(p => p.id === speciesId);
   if (!s) throw new Error(`Unknown speciesId: ${speciesId}`);
   return s;
 }
@@ -43,6 +49,9 @@ export function makeBattleMon(
   const s = getSpecies(speciesId);
   const bs = s.baseStats;
   const maxHp = calcHP(bs.hp, dv, level);
+  const spAtkBase = bs.specialAttack ?? bs.special;
+  const spDefBase = bs.specialDefense ?? bs.special;
+  const specialVal = calcStat(bs.special, dv, level);
   return {
     speciesId,
     name: s.name,
@@ -54,7 +63,9 @@ export function makeBattleMon(
     attack: calcStat(bs.attack, dv, level),
     defense: calcStat(bs.defense, dv, level),
     speed: calcStat(bs.speed, dv, level),
-    special: calcStat(bs.special, dv, level),
+    special: specialVal,
+    specialAttack: calcStat(spAtkBase, dv, level),
+    specialDefense: calcStat(spDefBase, dv, level),
     moves,
     growthRate,
     currentExp: expForLevel(level, growthRate),

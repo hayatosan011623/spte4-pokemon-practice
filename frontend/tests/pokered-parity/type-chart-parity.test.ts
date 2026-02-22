@@ -9,8 +9,8 @@
  * 解析結果: legacy/analysis/ANALYSIS-TYPE-effectiveness.md
  */
 
-import { describe, test, expect } from 'vitest';
-import { getEffectiveness } from '@/game/systems/TypeChart';
+import { describe, test, expect, beforeAll } from 'vitest';
+import { getEffectiveness, setGeneration } from '@/game/systems/TypeChart';
 import type { PokemonType } from '@/game/types/Pokemon';
 
 // pokered data/types/type_matchups.asm TypeEffects テーブルの全82エントリ
@@ -106,6 +106,9 @@ const POKERED_TYPE_EFFECTS: Array<{
 ];
 
 describe('SPEC-BATTLE-002 (parity): pokered TypeEffects テーブル完全突合', () => {
+  beforeAll(() => {
+    setGeneration(1);
+  });
   // AC-8: TYPE_CHART の全エントリ数が pokered の type_matchups.asm と一致すること
   test('AC-8: 非デフォルトエントリ数が pokered と一致（82件）', () => {
     // TypeChart の実装が pokered と同じ82件の非default（1.0以外）エントリを持つことを確認

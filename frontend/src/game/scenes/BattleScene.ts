@@ -281,9 +281,9 @@ export class BattleScene extends Phaser.Scene {
       const winMsgs = this.isTrainer
         ? [...expMsgs, `${this.trainerName} に　かった！`]
         : expMsgs;
-      this.phase = 'BATTLE_END';
       this.queueMsgs(winMsgs, () => {
         if (this.isTrainer) this.gameState.brockDefeated = true;
+        this.phase = 'BATTLE_END';
         this.msgText.setText('Zキー/Enter で フィールドに もどる');
         this.advPrompt.setVisible(false);
       });
@@ -291,7 +291,6 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private handlePlayerFaint() {
-    this.phase = 'BATTLE_END';
     // HP を1にリセット（Game Over 簡易処理）
     this.player.currentHp = 1;
     this.queueMsgs(
@@ -301,6 +300,7 @@ export class BattleScene extends Phaser.Scene {
         this.gameState.mapId = 0;
         this.gameState.playerX = 4;
         this.gameState.playerY = 7;
+        this.phase = 'BATTLE_END';
         this.msgText.setText('Zキー/Enter で フィールドに もどる');
         this.advPrompt.setVisible(false);
       },

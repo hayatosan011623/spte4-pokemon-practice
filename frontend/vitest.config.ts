@@ -9,7 +9,8 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/game/**/*.ts'],
-      exclude: ['src/game/scenes/**', 'src/game/ui/**'],
+      // scenes・ui はブラウザ依存のため除外。types は interface 宣言のみ（実行コードなし）のため除外
+      exclude: ['src/game/scenes/**', 'src/game/ui/**', 'src/game/types/**'],
     },
   },
   resolve: {

@@ -6,6 +6,7 @@ import Phaser from 'phaser';
 import { loadGame } from '@/game/utils/SaveManager';
 import { makeBattleMon } from '@/game/utils/PokemonFactory';
 import { expForLevel } from '@/game/systems/ExperienceSystem';
+import { generateAllTextures } from '@/game/utils/TextureGen';
 import type { GameState, BattleMove } from '@/game/types/GameState';
 
 export class BootScene extends Phaser.Scene {
@@ -14,6 +15,9 @@ export class BootScene extends Phaser.Scene {
   }
 
   create() {
+    // ランタイムドット絵テクスチャ生成
+    generateAllTextures(this);
+
     const saved = loadGame();
     if (saved) {
       this.scene.start('FieldScene', { gameState: saved });

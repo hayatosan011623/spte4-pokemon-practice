@@ -1,6 +1,7 @@
 /**
- * BattleScene — バトル画面
+ * BattleScene — バトル画面 (Gen1 風 UI)
  *
+ * Phase 2A: ドット絵風レイアウト、HPバー、二重枠メッセージボックス
  * @spec SPEC-BATTLE-001, SPEC-BATTLE-002, SPEC-BATTLE-004
  */
 
@@ -18,7 +19,16 @@ import type { PokemonType } from '@/game/types/Pokemon';
 // ──────────────────────────────────────────────
 const W = 320;
 const H = 288;
-const FONT_MONO = { fontFamily: 'monospace', fontSize: '9px', color: '#000000' };
+
+// Gen1 風配色
+const COL_BG = 0xf8f8f8;     // バトル背景
+const COL_GROUND = 0xc8b478;  // 地面
+const COL_BOX = 0xf8f0e0;     // ステータスボックス
+const COL_BORDER = 0x383838;  // 枠
+const COL_MSG_BG = 0xf8f0e0;  // メッセージ背景
+const COL_HP_BG = 0x484848;   // HPバー背景
+const COL_MOVE_BG = 0xf8f0e0; // 技ボタン背景
+const COL_MOVE_HL = 0xf8d860; // 技ホバー
 
 // Gen1: Physical types
 const PHYSICAL_TYPES = new Set<PokemonType>(['normal', 'fighting', 'flying', 'poison', 'ground', 'rock', 'bug', 'ghost']);
@@ -32,7 +42,12 @@ const TYPE_COLORS: Record<string, number> = {
   grass: 0x78C850, ice: 0x98D8D8, fighting: 0xC03028, poison: 0xA040A0,
   ground: 0xE0C068, flying: 0xA890F0, psychic: 0xF85888, bug: 0xA8B820,
   rock: 0xB8A038, ghost: 0x705898, dragon: 0x7038F8,
+  dark: 0x705848, steel: 0xB8B8D0,
 };
+
+// テキストスタイル
+const FONT_MAIN = { fontFamily: 'monospace', fontSize: '10px', color: '#383838' };
+const FONT_SMALL = { fontFamily: 'monospace', fontSize: '9px', color: '#383838' };
 
 // ──────────────────────────────────────────────
 // バトルフェーズ
@@ -56,19 +71,18 @@ export class BattleScene extends Phaser.Scene {
   private afterMsgs: (() => void) | null = null;
 
   // UI objects
-  private bgGfx!: Phaser.GameObjects.Graphics;
   private msgText!: Phaser.GameObjects.Text;
   private advPrompt!: Phaser.GameObjects.Text;
   private moveButtons: Phaser.GameObjects.Rectangle[] = [];
   private moveTexts: Phaser.GameObjects.Text[] = [];
   private playerNameText!: Phaser.GameObjects.Text;
+  private playerLvText!: Phaser.GameObjects.Text;
   private playerHpText!: Phaser.GameObjects.Text;
   private playerHpBar!: Phaser.GameObjects.Graphics;
   private enemyNameText!: Phaser.GameObjects.Text;
-  private enemyHpText!: Phaser.GameObjects.Text;
+  private enemyLvText!: Phaser.GameObjects.Text;
   private enemyHpBar!: Phaser.GameObjects.Graphics;
-  private playerSprite!: Phaser.GameObjects.Rectangle;
-  private enemySprite!: Phaser.GameObjects.Rectangle;
+  private enemySpriteRect!: Phaser.GameObjects.Rectangle;
 
   // キー
   private keyZ!: Phaser.Input.Keyboard.Key;
@@ -99,9 +113,12 @@ export class BattleScene extends Phaser.Scene {
   }
 
   create() {
-    this.drawBg();
+    this.cameras.main.fadeIn(300, 0, 0, 0);
+
+    this.drawBattleBg();
     this.createSprites();
-    this.createInfoBoxes();
+    this.createEnemyInfoBox();
+    this.createPlayerInfoBox();
     this.createMsgBox();
     this.createMoveButtons();
     this.setupKeys();
@@ -110,7 +127,7 @@ export class BattleScene extends Phaser.Scene {
     // 開幕メッセージ
     if (this.isTrainer) {
       this.queueMsgs(
-        [`タケシ が　しょうぶを　しかけてきた！`, `タケシ は　${this.currentEnemy.nameJa} を　つかった！`],
+        [`${this.trainerName} が　しょうぶを　しかけてきた！`, `${this.trainerName} は　${this.currentEnemy.nameJa} を　つかった！`],
         () => this.startPlayerTurn(),
       );
     } else {
@@ -231,7 +248,6 @@ export class BattleScene extends Phaser.Scene {
     const enemy = this.currentEnemy;
     const player = this.player;
 
-    // 攻撃できる技を選択（power>0 優先）
     const damageMoves = enemy.moves.filter(m => m.power > 0);
     const move = damageMoves.length > 0
       ? damageMoves[Math.floor(Math.random() * damageMoves.length)]
@@ -267,17 +283,15 @@ export class BattleScene extends Phaser.Scene {
 
     this.enemyIndex++;
     if (this.enemyIndex < this.enemies.length) {
-      // 次のポケモンへ
       const next = this.currentEnemy;
       this.queueMsgs(
-        [...expMsgs, `タケシ は　${next.nameJa} を　つかった！`],
+        [...expMsgs, `${this.trainerName} は　${next.nameJa} を　つかった！`],
         () => {
           this.refreshAll();
           this.startPlayerTurn();
         },
       );
     } else {
-      // 全員倒した → 勝利
       const winMsgs = this.isTrainer
         ? [...expMsgs, `${this.trainerName} に　かった！`]
         : expMsgs;
@@ -291,12 +305,10 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private handlePlayerFaint() {
-    // HP を1にリセット（Game Over 簡易処理）
     this.player.currentHp = 1;
     this.queueMsgs(
       [`${this.player.nameJa} は　もどれなくなった！`, 'マサラタウンに もどります…'],
       () => {
-        // マサラタウンに戻す
         this.gameState.mapId = 0;
         this.gameState.playerX = 4;
         this.gameState.playerY = 7;
@@ -308,15 +320,18 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private returnToField() {
-    this.scene.start('FieldScene', { gameState: this.gameState });
+    this.cameras.main.fadeOut(300, 0, 0, 0);
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      this.scene.start('FieldScene', { gameState: this.gameState });
+    });
   }
 
   // ── ダメージ計算 ───────────────────────────
 
   private calcDamage(attacker: BattleMon, defender: BattleMon, move: BattleMove): number {
     const cat = moveCategory(move.type);
-    const atk = cat === 'physical' ? attacker.attack : attacker.special;
-    const def = cat === 'physical' ? defender.defense : defender.special;
+    const atk = cat === 'physical' ? attacker.attack : attacker.specialAttack;
+    const def = cat === 'physical' ? defender.defense : defender.specialDefense;
     const stab = attacker.types.includes(move.type);
     const eff = getEffectiveness(move.type, defender.types as PokemonType[]);
 
@@ -332,7 +347,7 @@ export class BattleScene extends Phaser.Scene {
 
   private addEffectMsg(attacker: BattleMon, move: BattleMove, msgs: string[]) {
     const eff = getEffectiveness(move.type, this.currentEnemy.types as PokemonType[]);
-    if (attacker === this.currentEnemy) return; // 敵の攻撃には付けない
+    if (attacker === this.currentEnemy) return;
     if (eff >= 2) msgs.push('こうかは　ばつぐんだ！');
     else if (eff > 0 && eff < 1) msgs.push('こうかは　いまひとつのようだ…');
     else if (eff === 0) msgs.push('こうかは　なかった…');
@@ -352,7 +367,6 @@ export class BattleScene extends Phaser.Scene {
 
     const msgs = [`${player.nameJa} は　${exp} の　けいけんちを　もらった！`];
 
-    // レベルアップ確認
     const newLevel = levelFromExp(player.currentExp, player.growthRate);
     if (newLevel > player.level) {
       player.level = newLevel;
@@ -374,105 +388,129 @@ export class BattleScene extends Phaser.Scene {
     mon.defense = calcStat(bs.defense, dv, newLevel);
     mon.speed = calcStat(bs.speed, dv, newLevel);
     mon.special = calcStat(bs.special, dv, newLevel);
+    const spAtkBase = bs.specialAttack ?? bs.special;
+    const spDefBase = bs.specialDefense ?? bs.special;
+    mon.specialAttack = calcStat(spAtkBase, dv, newLevel);
+    mon.specialDefense = calcStat(spDefBase, dv, newLevel);
   }
 
-  // ── UI描画 ────────────────────────────────
+  // ── UI描画 ─── Gen1 風レイアウト ───────────
 
-  private drawBg() {
-    this.bgGfx = this.add.graphics();
-    // 上半分（空）
-    this.bgGfx.fillStyle(0x87ceeb);
-    this.bgGfx.fillRect(0, 0, W, H / 2);
-    // 下半分（草地）
-    this.bgGfx.fillStyle(0x5aaa4a);
-    this.bgGfx.fillRect(0, H / 2, W, H / 2);
-    // バトルステージ台
-    this.bgGfx.fillStyle(0x8b7355);
-    this.bgGfx.fillEllipse(W * 0.25, H * 0.62, 100, 24);
-    this.bgGfx.fillEllipse(W * 0.75, H * 0.38, 100, 24);
+  private drawBattleBg() {
+    const gfx = this.add.graphics();
+
+    // 上部: バトルフィールド（白背景）
+    gfx.fillStyle(COL_BG);
+    gfx.fillRect(0, 0, W, 144);
+
+    // 敵側の地面台座（右上）
+    gfx.fillStyle(0xa0a0a0);
+    gfx.fillEllipse(W * 0.72, 108, 110, 20);
+    gfx.fillStyle(0xb8b8b8);
+    gfx.fillEllipse(W * 0.72, 106, 106, 16);
+
+    // 味方側の地面台座（左下）
+    gfx.fillStyle(COL_GROUND);
+    gfx.fillEllipse(W * 0.25, 140, 120, 22);
+    gfx.fillStyle(0xd8c888);
+    gfx.fillEllipse(W * 0.25, 138, 116, 18);
+
+    // 仕切りライン
+    gfx.lineStyle(3, COL_BORDER);
+    gfx.lineBetween(0, 144, W, 144);
   }
 
   private createSprites() {
-    // 敵スプライト（右上）
+    // 敵スプライト（タイプカラー矩形）
     const eColor = TYPE_COLORS[this.currentEnemy.types[0]] ?? 0xA8A878;
-    this.enemySprite = this.add.rectangle(W * 0.72, H * 0.26, 56, 56, eColor)
+    this.enemySpriteRect = this.add.rectangle(W * 0.72, 72, 52, 52, eColor)
       .setStrokeStyle(2, 0x000000);
 
-    // 自分スプライト（左下）
-    const pColor = TYPE_COLORS[this.player.types[0]] ?? 0xA8A878;
-    this.playerSprite = this.add.rectangle(W * 0.28, H * 0.52, 48, 48, pColor)
-      .setStrokeStyle(2, 0x000000);
+    // 自分のスプライト（プレイヤードット絵を使用 — 後ろ向き）
+    this.add.image(W * 0.25, 108, 'player_up')
+      .setScale(2.5)
+      .setDepth(5);
   }
 
-  private createInfoBoxes() {
-    // 共通スタイル
+  private createEnemyInfoBox() {
     const gfx = this.add.graphics();
 
-    // 敵ステータスボックス（左寄り）
-    gfx.fillStyle(0xf8f8f0);
-    gfx.strokeRect(4, 8, 148, 52);
-    gfx.fillRect(4, 8, 148, 52);
-    gfx.lineStyle(2, 0x000000);
-    gfx.strokeRect(4, 8, 148, 52);
+    // 外枠（二重線風）
+    const bx = 4, by = 6, bw = 152, bh = 42;
+    gfx.fillStyle(COL_BOX);
+    gfx.fillRect(bx, by, bw, bh);
+    gfx.lineStyle(2, COL_BORDER);
+    gfx.strokeRect(bx, by, bw, bh);
+    gfx.lineStyle(1, COL_BORDER);
+    gfx.strokeRect(bx + 2, by + 2, bw - 4, bh - 4);
 
-    this.enemyNameText = this.add.text(10, 12, '', { ...FONT_MONO, fontSize: '10px' });
-    this.enemyHpText = this.add.text(10, 36, '', { ...FONT_MONO });
+    this.enemyNameText = this.add.text(bx + 8, by + 6, '', { ...FONT_MAIN });
+    this.enemyLvText = this.add.text(bx + bw - 8, by + 6, '', { ...FONT_SMALL }).setOrigin(1, 0);
     this.enemyHpBar = this.add.graphics();
+  }
 
-    // 自分ステータスボックス（右寄り）
-    gfx.fillStyle(0xf8f8f0);
-    gfx.fillRect(168, 88, 148, 56);
-    gfx.lineStyle(2, 0x000000);
-    gfx.strokeRect(168, 88, 148, 56);
+  private createPlayerInfoBox() {
+    const gfx = this.add.graphics();
 
-    this.playerNameText = this.add.text(174, 92, '', { ...FONT_MONO, fontSize: '10px' });
-    this.playerHpText = this.add.text(174, 116, '', { ...FONT_MONO });
+    const bx = 164, by = 90, bw = 152, bh = 50;
+    gfx.fillStyle(COL_BOX);
+    gfx.fillRect(bx, by, bw, bh);
+    gfx.lineStyle(2, COL_BORDER);
+    gfx.strokeRect(bx, by, bw, bh);
+    gfx.lineStyle(1, COL_BORDER);
+    gfx.strokeRect(bx + 2, by + 2, bw - 4, bh - 4);
+
+    this.playerNameText = this.add.text(bx + 8, by + 6, '', { ...FONT_MAIN });
+    this.playerLvText = this.add.text(bx + bw - 8, by + 6, '', { ...FONT_SMALL }).setOrigin(1, 0);
+    this.playerHpText = this.add.text(bx + bw - 8, by + bh - 12, '', { ...FONT_SMALL }).setOrigin(1, 0);
     this.playerHpBar = this.add.graphics();
   }
 
   private createMsgBox() {
-    // メッセージボックス背景
     const gfx = this.add.graphics();
-    gfx.fillStyle(0xf8f8f0);
-    gfx.fillRect(0, H * 0.5, W, H * 0.5);
-    gfx.lineStyle(2, 0x000000);
-    gfx.strokeRect(0, H * 0.5, W, H * 0.5);
-    // 上仕切り
-    gfx.lineStyle(3, 0x333333);
-    gfx.lineBetween(0, H * 0.5, W, H * 0.5);
+    const y = 144;
+    const mh = H - y;
 
-    this.msgText = this.add.text(8, H * 0.5 + 8, '', {
-      ...FONT_MONO, color: '#111111', wordWrap: { width: W - 16 },
+    // メッセージ背景
+    gfx.fillStyle(COL_MSG_BG);
+    gfx.fillRect(0, y, W, mh);
+
+    // 二重枠線
+    gfx.lineStyle(2, COL_BORDER);
+    gfx.strokeRect(2, y + 2, W - 4, mh - 4);
+    gfx.lineStyle(1, COL_BORDER);
+    gfx.strokeRect(5, y + 5, W - 10, mh - 10);
+
+    this.msgText = this.add.text(14, y + 14, '', {
+      ...FONT_MAIN, wordWrap: { width: W - 28 },
     });
 
-    this.advPrompt = this.add.text(W - 12, H - 8, '▼', {
-      ...FONT_MONO, color: '#333333',
+    this.advPrompt = this.add.text(W - 16, H - 12, '▼', {
+      ...FONT_MAIN, color: '#383838',
     }).setOrigin(1, 1).setVisible(false);
   }
 
   private createMoveButtons() {
     this.moveButtons = [];
     this.moveTexts = [];
-    const bw = 152, bh = 26;
-    const originX = 4, originY = Math.floor(H * 0.5) + 42;
+    const bw = 148, bh = 30;
+    const originX = 8, originY = 160;
 
     for (let i = 0; i < 4; i++) {
       const col = i % 2;
       const row = Math.floor(i / 2);
-      const bx = originX + col * (bw + 4);
-      const by = originY + row * (bh + 4);
+      const bx = originX + col * (bw + 8);
+      const by = originY + row * (bh + 6);
 
-      const btn = this.add.rectangle(bx + bw / 2, by + bh / 2, bw, bh, 0xe0e0e0)
-        .setStrokeStyle(1, 0x888888)
+      const btn = this.add.rectangle(bx + bw / 2, by + bh / 2, bw, bh, COL_MOVE_BG)
+        .setStrokeStyle(2, COL_BORDER)
         .setInteractive({ useHandCursor: true });
 
       btn.on('pointerdown', () => this.selectMove(i));
-      btn.on('pointerover', () => btn.setFillStyle(0xffd700));
-      btn.on('pointerout', () => btn.setFillStyle(0xe0e0e0));
+      btn.on('pointerover', () => btn.setFillStyle(COL_MOVE_HL));
+      btn.on('pointerout', () => btn.setFillStyle(COL_MOVE_BG));
 
-      const label = this.add.text(bx + 6, by + 6, '', {
-        ...FONT_MONO, fontSize: '9px', color: '#111111',
-      });
+      const label = this.add.text(bx + 8, by + 4, '', { ...FONT_SMALL });
 
       this.moveButtons.push(btn);
       this.moveTexts.push(label);
@@ -503,42 +541,54 @@ export class BattleScene extends Phaser.Scene {
 
   private refreshEnemyInfo() {
     const e = this.currentEnemy;
-    this.enemyNameText.setText(`${e.nameJa}   Lv.${e.level}`);
-    this.enemyHpText.setText(`HP ${e.currentHp}/${e.maxHp}`);
-    this.drawHpBar(this.enemyHpBar, 10, 48, 130, e.currentHp, e.maxHp);
+    this.enemyNameText.setText(e.nameJa);
+    this.enemyLvText.setText(`Lv${e.level}`);
+    this.drawHpBar(this.enemyHpBar, 12, 34, 136, e.currentHp, e.maxHp);
     const eColor = TYPE_COLORS[e.types[0]] ?? 0xA8A878;
-    this.enemySprite.setFillStyle(eColor);
+    this.enemySpriteRect.setFillStyle(eColor);
   }
 
   private refreshPlayerInfo() {
     const p = this.player;
-    this.playerNameText.setText(`${p.nameJa}   Lv.${p.level}`);
-    this.playerHpText.setText(`HP ${p.currentHp}/${p.maxHp}`);
-    this.drawHpBar(this.playerHpBar, 174, 130, 130, p.currentHp, p.maxHp);
+    this.playerNameText.setText(p.nameJa);
+    this.playerLvText.setText(`Lv${p.level}`);
+    this.playerHpText.setText(`${p.currentHp}/${p.maxHp}`);
+    this.drawHpBar(this.playerHpBar, 172, 118, 136, p.currentHp, p.maxHp);
   }
 
   private drawHpBar(gfx: Phaser.GameObjects.Graphics, x: number, y: number, w: number, cur: number, max: number) {
     gfx.clear();
     const ratio = max > 0 ? cur / max : 0;
-    const barW = Math.floor(w * ratio);
-    // 背景
-    gfx.fillStyle(0xcccccc);
-    gfx.fillRect(x, y, w, 6);
-    // 前景
-    const color = ratio > 0.5 ? 0x00cc00 : ratio > 0.2 ? 0xffcc00 : 0xff4444;
+    const barH = 5;
+
+    // "HP" ラベル
+    gfx.fillStyle(0x383838);
+    gfx.fillRect(x, y + 1, 14, barH - 2);
+
+    // バー背景
+    const barX = x + 16;
+    const barW = w - 16;
+    gfx.fillStyle(COL_HP_BG);
+    gfx.fillRect(barX, y, barW, barH);
+
+    // バー前景
+    const fillW = Math.floor(barW * ratio);
+    const color = ratio > 0.5 ? 0x40c040 : ratio > 0.2 ? 0xf8c030 : 0xf04038;
     gfx.fillStyle(color);
-    gfx.fillRect(x, y, barW, 6);
+    gfx.fillRect(barX, y, fillW, barH);
+
     // 枠
-    gfx.lineStyle(1, 0x333333);
-    gfx.strokeRect(x, y, w, 6);
+    gfx.lineStyle(1, COL_BORDER);
+    gfx.strokeRect(barX, y, barW, barH);
   }
 
   private refreshMoveButtons() {
     const moves = this.player.moves;
-    this.moveButtons.forEach((btn, i) => {
+    this.moveButtons.forEach((_btn, i) => {
       const move = moves[i];
+      const typeTag = move ? move.type.toUpperCase().slice(0, 3) : '';
       this.moveTexts[i].setText(
-        move ? `${i + 1} ${move.nameJa}\n  PP ${move.currentPp}/${move.pp}` : '',
+        move ? `${i + 1} ${move.nameJa}  ${typeTag}\n  PP ${move.currentPp}/${move.pp}` : '',
       );
     });
   }

@@ -1,6 +1,7 @@
 /**
  * FieldScene — フィールド（オーバーワールド）
  *
+ * Phase 2A: ドット絵テクスチャ + スムーズ移動 + フェード遷移
  * @spec SPEC-FIELD-001, SPEC-FIELD-002
  */
 
@@ -18,21 +19,16 @@ import type { MapData } from '@/game/types/MapData';
 // 定数
 // ──────────────────────────────────────────────
 const TILE_SIZE = 32;
-const MOVE_INTERVAL = 150; // ms per step
-const MSG_SHOW_MS = 1200;  // フィールドメッセージ表示時間
+const MOVE_DURATION = 120; // tween duration (ms)
+const MSG_SHOW_MS = 1200;
 
-const TILE_COLORS: Record<string, number> = {
-  '#': 0x3d3d3d, // 壁
-  '.': 0x9a7c52, // 通路
-  'g': 0x3a8c2f, // 草むら
-  'W': 0xffd700, // ワープ（扉）
-};
-
-const TYPE_COLORS: Record<string, number> = {
-  normal: 0xA8A878, fire: 0xF08030, water: 0x6890F0, electric: 0xF8D030,
-  grass: 0x78C850, ice: 0x98D8D8, fighting: 0xC03028, poison: 0xA040A0,
-  ground: 0xE0C068, flying: 0xA890F0, psychic: 0xF85888, bug: 0xA8B820,
-  rock: 0xB8A038, ghost: 0x705898, dragon: 0x7038F8,
+// タイル文字 → テクスチャキー
+const TILE_TEXTURE: Record<string, string> = {
+  '#': 'tile_wall',
+  '.': 'tile_path',
+  'g': 'tile_grass',
+  'W': 'tile_door',
+  'w': 'tile_water',
 };
 
 // ──────────────────────────────────────────────
@@ -58,14 +54,15 @@ function getTile(map: MapData, x: number, y: number): string {
 export class FieldScene extends Phaser.Scene {
   private gameState!: GameState;
   private currentMap!: MapData;
-  private px = 0; // player tile X
-  private py = 0; // player tile Y
-  private lastMoveTime = 0;
+  private px = 0;
+  private py = 0;
+  private isMoving = false;
   private encounterLock = false;
 
   // Phaser objects
-  private tileGfx!: Phaser.GameObjects.Graphics;
-  private playerRect!: Phaser.GameObjects.Rectangle;
+  private tileSprites: Phaser.GameObjects.Image[] = [];
+  private playerSprite!: Phaser.GameObjects.Image;
+  private playerDir: 'down' | 'up' | 'left' | 'right' = 'down';
   private hudMapName!: Phaser.GameObjects.Text;
   private hudHp!: Phaser.GameObjects.Text;
   private statusMsg!: Phaser.GameObjects.Text;
@@ -93,51 +90,50 @@ export class FieldScene extends Phaser.Scene {
     this.py = data.gameState.playerY;
     this.currentMap = getMap(data.gameState.mapId);
     this.encounterLock = false;
-    this.lastMoveTime = 0;
+    this.isMoving = false;
     this.statusTimer = 0;
+    this.playerDir = 'down';
   }
 
   create() {
     const mapW = this.currentMap.width * TILE_SIZE;
     const mapH = this.currentMap.height * TILE_SIZE;
 
-    // カメラ範囲を設定
     this.cameras.main.setBounds(0, 0, mapW, mapH);
 
-    // タイルマップ描画
-    this.tileGfx = this.add.graphics();
+    // タイルマップ描画（スプライトベース）
     this.drawTiles();
 
-    // プレイヤー矩形（タイプカラー）
-    const playerColor = this.getPlayerColor();
-    this.playerRect = this.add.rectangle(
+    // プレイヤースプライト
+    this.playerSprite = this.add.image(
       this.px * TILE_SIZE + TILE_SIZE / 2,
       this.py * TILE_SIZE + TILE_SIZE / 2,
-      TILE_SIZE - 4,
-      TILE_SIZE - 4,
-      playerColor,
+      'player_down',
     ).setDepth(10);
 
-    // カメラがプレイヤーを追う
-    this.cameras.main.startFollow(this.playerRect, true);
+    // カメラ追従
+    this.cameras.main.startFollow(this.playerSprite, true);
+
+    // フェードイン
+    this.cameras.main.fadeIn(300, 0, 0, 0);
 
     // HUD（スクロールしない）
     this.hudMapName = this.add.text(4, 4, this.currentMap.nameJa, {
       fontFamily: 'monospace', fontSize: '10px', color: '#ffffff',
-      stroke: '#000000', strokeThickness: 2,
+      stroke: '#000000', strokeThickness: 3,
     }).setScrollFactor(0).setDepth(100);
 
     this.hudHp = this.add.text(316, 4, '', {
       fontFamily: 'monospace', fontSize: '10px', color: '#88ff88',
-      stroke: '#000000', strokeThickness: 2,
+      stroke: '#000000', strokeThickness: 3,
     }).setScrollFactor(0).setDepth(100).setOrigin(1, 0);
     this.updateHudHp();
 
     this.statusMsg = this.add.text(160, 270, '', {
       fontFamily: 'monospace', fontSize: '10px', color: '#ffffff',
-      stroke: '#000000', strokeThickness: 2,
-      backgroundColor: '#000000aa',
-      padding: { x: 4, y: 2 },
+      stroke: '#000000', strokeThickness: 3,
+      backgroundColor: '#000000cc',
+      padding: { x: 6, y: 3 },
     }).setScrollFactor(0).setDepth(100).setOrigin(0.5, 1);
 
     // キー設定
@@ -151,7 +147,7 @@ export class FieldScene extends Phaser.Scene {
     this.enterKey = this.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.ENTER);
   }
 
-  update(time: number, delta: number) {
+  update(_time: number, delta: number) {
     // セーブ（Enter）
     if (Phaser.Input.Keyboard.JustDown(this.enterKey)) {
       this.gameState.playerX = this.px;
@@ -161,12 +157,7 @@ export class FieldScene extends Phaser.Scene {
       this.showStatus('セーブしました！');
     }
 
-    // 移動クールダウン
-    if (time - this.lastMoveTime < MOVE_INTERVAL) {
-      this.tickStatus(delta);
-      return;
-    }
-    if (this.encounterLock) {
+    if (this.isMoving || this.encounterLock) {
       this.tickStatus(delta);
       return;
     }
@@ -176,18 +167,23 @@ export class FieldScene extends Phaser.Scene {
     const isLeft = this.cursors.left.isDown || this.wasd.A.isDown;
     const isRight = this.cursors.right.isDown || this.wasd.D.isDown;
 
-    if (isUp) this.tryMove(0, -1, time);
-    else if (isDown) this.tryMove(0, 1, time);
-    else if (isLeft) this.tryMove(-1, 0, time);
-    else if (isRight) this.tryMove(1, 0, time);
+    if (isUp) this.tryMove(0, -1, 'up');
+    else if (isDown) this.tryMove(0, 1, 'down');
+    else if (isLeft) this.tryMove(-1, 0, 'left');
+    else if (isRight) this.tryMove(1, 0, 'right');
 
     this.tickStatus(delta);
   }
 
   // ── 移動 ───────────────────────────────────
 
-  private tryMove(dx: number, dy: number, time: number) {
-    this.lastMoveTime = time;
+  private tryMove(dx: number, dy: number, dir: 'down' | 'up' | 'left' | 'right') {
+    // 方向更新（スプライト変更）
+    if (this.playerDir !== dir) {
+      this.playerDir = dir;
+      this.playerSprite.setTexture(`player_${dir}`);
+    }
+
     const nx = this.px + dx;
     const ny = this.py + dy;
 
@@ -202,24 +198,33 @@ export class FieldScene extends Phaser.Scene {
     const tile = getTile(this.currentMap, nx, ny);
     if (tile === '#') return;
 
-    // ③ 移動確定
+    // ③ スムーズ移動
     this.px = nx;
     this.py = ny;
-    this.playerRect.setPosition(
-      nx * TILE_SIZE + TILE_SIZE / 2,
-      ny * TILE_SIZE + TILE_SIZE / 2,
-    );
+    this.isMoving = true;
 
+    this.tweens.add({
+      targets: this.playerSprite,
+      x: nx * TILE_SIZE + TILE_SIZE / 2,
+      y: ny * TILE_SIZE + TILE_SIZE / 2,
+      duration: MOVE_DURATION,
+      ease: 'Linear',
+      onComplete: () => {
+        this.isMoving = false;
+        this.afterStep(tile);
+      },
+    });
+  }
+
+  private afterStep(tile: string) {
     // ④ ワープチェック
-    const warp = checkWarpTransition(nx, ny, this.currentMap as unknown as MapDefinition);
+    const warp = checkWarpTransition(this.px, this.py, this.currentMap as unknown as MapDefinition);
     if (warp) {
       if (warp.mapId === -2) {
-        // ブロック戦闘トリガー
         if (!this.gameState.brockDefeated) {
           this.startBrockBattle();
         }
       }
-      // -1 = no-op (建物内部は未実装)
       return;
     }
 
@@ -230,38 +235,47 @@ export class FieldScene extends Phaser.Scene {
   }
 
   private doEdgeTransition(targetMapId: number, dx: number, dy: number) {
-    const targetMap = getMap(targetMapId);
+    this.isMoving = true;
 
-    // 入場位置：北に出た→南端に出現、南に出た→北端に出現
-    let spawnX = this.px;
-    let spawnY = this.py;
-    if (dy < 0) spawnY = targetMap.height - 1; // 北に出た
-    else if (dy > 0) spawnY = 0;               // 南に出た
-    else if (dx < 0) spawnX = targetMap.width - 1; // 西に出た
-    else if (dx > 0) spawnX = 0;                   // 東に出た
+    // フェードアウト → マップ切替 → フェードイン
+    this.cameras.main.fadeOut(200, 0, 0, 0);
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      const targetMap = getMap(targetMapId);
 
-    this.currentMap = targetMap;
-    this.px = spawnX;
-    this.py = spawnY;
-    this.gameState.mapId = targetMapId;
-    this.gameState.playerX = spawnX;
-    this.gameState.playerY = spawnY;
+      let spawnX = this.px;
+      let spawnY = this.py;
+      if (dy < 0) spawnY = targetMap.height - 1;
+      else if (dy > 0) spawnY = 0;
+      else if (dx < 0) spawnX = targetMap.width - 1;
+      else if (dx > 0) spawnX = 0;
 
-    // カメラ再設定
-    this.cameras.main.setBounds(
-      0, 0,
-      targetMap.width * TILE_SIZE,
-      targetMap.height * TILE_SIZE,
-    );
+      this.currentMap = targetMap;
+      this.px = spawnX;
+      this.py = spawnY;
+      this.gameState.mapId = targetMapId;
+      this.gameState.playerX = spawnX;
+      this.gameState.playerY = spawnY;
 
-    // 再描画
-    this.drawTiles();
-    this.playerRect.setPosition(
-      spawnX * TILE_SIZE + TILE_SIZE / 2,
-      spawnY * TILE_SIZE + TILE_SIZE / 2,
-    );
-    this.hudMapName.setText(targetMap.nameJa);
-    this.encounterLock = false;
+      // カメラ再設定
+      this.cameras.main.setBounds(
+        0, 0,
+        targetMap.width * TILE_SIZE,
+        targetMap.height * TILE_SIZE,
+      );
+
+      // 再描画
+      this.drawTiles();
+      this.playerSprite.setPosition(
+        spawnX * TILE_SIZE + TILE_SIZE / 2,
+        spawnY * TILE_SIZE + TILE_SIZE / 2,
+      );
+      this.hudMapName.setText(targetMap.nameJa);
+
+      // フェードイン
+      this.cameras.main.fadeIn(300, 0, 0, 0);
+      this.isMoving = false;
+      this.encounterLock = false;
+    });
   }
 
   // ── エンカウント ────────────────────────────
@@ -281,14 +295,19 @@ export class FieldScene extends Phaser.Scene {
     this.encounterLock = true;
     this.showStatus(`野生の ${wildMon.nameJa} が　あらわれた！`);
 
-    this.time.delayedCall(800, () => {
+    this.time.delayedCall(600, () => {
       this.gameState.playerX = this.px;
       this.gameState.playerY = this.py;
-      this.scene.start('BattleScene', {
-        gameState: this.gameState,
-        enemies: [wildMon],
-        isTrainer: false,
-        trainerName: '',
+
+      // フェードアウト → バトル
+      this.cameras.main.fadeOut(400, 0, 0, 0);
+      this.cameras.main.once('camerafadeoutcomplete', () => {
+        this.scene.start('BattleScene', {
+          gameState: this.gameState,
+          enemies: [wildMon],
+          isTrainer: false,
+          trainerName: '',
+        });
       });
     });
   }
@@ -297,14 +316,18 @@ export class FieldScene extends Phaser.Scene {
     this.encounterLock = true;
     this.showStatus('ニビジムの　タケシが　しょうぶを　しかけてきた！');
 
-    this.time.delayedCall(800, () => {
+    this.time.delayedCall(600, () => {
       this.gameState.playerX = this.px;
       this.gameState.playerY = this.py;
-      this.scene.start('BattleScene', {
-        gameState: this.gameState,
-        enemies: makeBrockTeam(),
-        isTrainer: true,
-        trainerName: 'タケシ',
+
+      this.cameras.main.fadeOut(400, 0, 0, 0);
+      this.cameras.main.once('camerafadeoutcomplete', () => {
+        this.scene.start('BattleScene', {
+          gameState: this.gameState,
+          enemies: makeBrockTeam(),
+          isTrainer: true,
+          trainerName: 'タケシ',
+        });
       });
     });
   }
@@ -312,24 +335,23 @@ export class FieldScene extends Phaser.Scene {
   // ── 描画ヘルパー ───────────────────────────
 
   private drawTiles() {
-    this.tileGfx.clear();
+    // 既存のタイルスプライトを削除
+    this.tileSprites.forEach(s => s.destroy());
+    this.tileSprites = [];
+
     const map = this.currentMap;
     for (let y = 0; y < map.height; y++) {
       for (let x = 0; x < map.width; x++) {
         const tile = getTile(map, x, y);
-        const color = TILE_COLORS[tile] ?? TILE_COLORS['.'];
-        this.tileGfx.fillStyle(color);
-        this.tileGfx.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
-        // グリッドライン（薄い）
-        this.tileGfx.lineStyle(1, 0x000000, 0.2);
-        this.tileGfx.strokeRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+        const texKey = TILE_TEXTURE[tile] ?? 'tile_path';
+        const img = this.add.image(
+          x * TILE_SIZE + TILE_SIZE / 2,
+          y * TILE_SIZE + TILE_SIZE / 2,
+          texKey,
+        ).setDepth(0);
+        this.tileSprites.push(img);
       }
     }
-  }
-
-  private getPlayerColor(): number {
-    const type = this.gameState.party[0]?.types[0];
-    return TYPE_COLORS[type ?? 'normal'] ?? 0xA8A878;
   }
 
   private updateHudHp() {
